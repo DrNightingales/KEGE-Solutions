@@ -29,6 +29,7 @@ python3 solve.py
 make
 ```
 
-Makefile дважды запускает `xelatex -interaction=nonstopmode -halt-on-error book.tex`, чтобы обновить оглавление и переходы. Для принудительной сборки используем `make -B`. Для отдельного задания, например № 18, выполним `make 18/solution.pdf`. Команда `make clean` удаляет только вспомогательные файлы TeX и сохраняет PDF.
+Makefile дважды запускает `xelatex -interaction=nonstopmode -halt-on-error book.tex`, чтобы обновить оглавление и переходы. Для принудительной сборки используем `make -B`. Для отдельного задания, например № 18, выполним `make 18/solution.pdf`.
+Для удаления вспомогательных файлов TeX и журналов сборки выполним `make tidy`. Готовые PDF останутся на месте. Чтобы удалить также `book.pdf` и все `01/solution.pdf` … `27/solution.pdf`, выполним `make clean`. После этого соберём книгу заново командой `make`.
 
 Основой оформления послужил [шаблон CS_theory_and_practice](https://raw.githubusercontent.com/DrNightingales/TexTemplates/refs/heads/main/CS_theory_and_practice/CS_theory_and_practice.tex) Петра Соловьёва. Сохранили оформление заголовков, листингов и таблиц примеров. Добавили сетку в таблицы условий и решений, переходы по оглавлению и сборку отдельных заданий. Код загружается из файлов Python. [Лицензия шаблона GNU GPL версии 2 или более поздней](LICENSE-template.txt). Условия и исходные данные демоверсии © 2027 Рособрнадзор.

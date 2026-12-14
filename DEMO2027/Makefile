@@ -1,7 +1,10 @@
 XELATEX = xelatex -interaction=nonstopmode -halt-on-error
 SOURCES := $(wildcard [0-9][0-9]/solution.tex [0-9][0-9]/*.py [0-9][0-9]/*.png)
 
-.PHONY: all clean
+DOCUMENTS := book $(basename $(wildcard [0-9][0-9]/solution.tex))
+AUX_EXTENSIONS := aux log out toc fls fdb_latexmk synctex synctex.gz xdv
+
+.PHONY: all tidy clean
 all: book.pdf
 
 book.pdf: book.tex $(SOURCES) Makefile
@@ -13,5 +16,8 @@ book.pdf: book.tex $(SOURCES) Makefile
 	cd $* && $(XELATEX) solution.tex
 	cd $* && $(XELATEX) solution.tex
 
-clean:
-	$(RM) $(foreach ext,aux log out toc,book.$(ext) [0-9][0-9]/solution.$(ext))
+tidy:
+	$(RM) $(foreach ext,$(AUX_EXTENSIONS),$(addsuffix .$(ext),$(DOCUMENTS)))
+
+clean: tidy
+	$(RM) $(addsuffix .pdf,$(DOCUMENTS))

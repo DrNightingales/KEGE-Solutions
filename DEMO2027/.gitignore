@@ -4,3 +4,9 @@
 *.toc
 [0-9][0-9]/solution.pdf
 .~lock.*#
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.xdv
+*.log.*
