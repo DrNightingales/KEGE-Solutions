@@ -1,0 +1,103 @@
+% CS theory and practice — a worksheet of algorithmic programming problems.
+% Copyright (C) 2026 Petr Solovyev
+% Contact: petersoloviev123@gmail.com
+%
+% This program is free software; you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation; either version 2 of the License, or
+% (at your option) any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License along
+% with this program; if not, write to the Free Software Foundation, Inc.,
+% 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+% Адаптация CS_theory_and_practice для демоверсии 2027, 15.12.2026.
+% Изменены колонтитулы и окружение problem. Код читаем из файлов.
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[margin=17mm,top=21mm,bottom=19mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{IBM Plex Sans}
+\setsansfont{IBM Plex Sans}
+\newfontfamily\cyrillicfont{IBM Plex Sans}
+\setmonofont[HyphenChar=None]{IBM Plex Mono}
+\newfontfamily\cyrillicfonttt[HyphenChar=None]{IBM Plex Mono}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,tikz,graphicx,fvextra,fancyhdr,needspace}
+\usepackage[hidelinks,pdftitle={Информатика. Демоверсия ЕГЭ 2027. Разбор заданий}]{hyperref}
+\usepackage{subfiles}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt}
+\emergencystretch=2em
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\topsep}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Информатика\quad / \quad ЕГЭ 2027}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\ifSubfilesClassLoaded{}{\hyperlink{contents}{К списку заданий}}}
+\newcommand{\problemsection}[1]{\par\Needspace{4\baselineskip}\vspace{2pt}{\large\bfseries #1\par}\nobreak}
+\newenvironment{problem}[2]{%
+ \clearpage\ifSubfilesClassLoaded{\def\folder{.}}{\def\folder{#1}}%
+ \markboth{Задание #1}{}\phantomsection\label{task#1}%
+ \addcontentsline{toc}{section}{#1\texorpdfstring{\quad}{ }#2}%
+ {\LARGE\bfseries #1\quad #2\par}
+ \problemsection{Условие}}{}
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent\textbf{Ответ}\quad\textbf{#1}\par}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\codesize}{\fontsize{11.2}{13.1}\selectfont}
+\newcommand{\code}[2][]{\par\Needspace{4\baselineskip}%
+ \VerbatimInput[fontsize=\codesize,frame=lines,framesep=4pt,rulecolor=\color{black!45},breaklines=true,#1]{\folder/#2}}
+\DefineVerbatimEnvironment{lines}{Verbatim}{fontsize=\codesize,breaklines=true}
+\newcommand{\shot}[2][1]{\par\smallskip{\centering\includegraphics[width=#1\linewidth]{\folder/#2.png}\par}\smallskip}
+\newcommand{\calc}{\shot{calc}}
+\newcommand{\game}{В двух кучах 17 и $S$ камней, $1\le S\le115$. Петя ходит первым, затем игроки ходят по очереди. За ход добавим 4 камня в одну кучу или удвоим одну кучу. Выигрывает тот, кто первым получит в сумме хотя бы 133 камня.}
+\newcommand{\fipi}{\href{https://fipi.ru/ege/demoversii-specifikacii-kodifikatory\#!/tab/151883967-5}{\underline{Скачать демоверсию на сайте ФИПИ}}}
+\begin{document}
+\thispagestyle{empty}\hypertarget{contents}{}
+{\fontsize{31}{35}\selectfont\bfseries Информатика\hfill ЕГЭ 2027\par}
+{\Large Демонстрационный вариант\enspace / \enspace Разбор заданий\par}
+\vspace{2mm}\hrule\medskip
+{\small
+Нажмём на название, чтобы открыть задание. К списку вернёмся по ссылке внизу страницы. Для № 14 и 25 разберём все примеры демоверсии.\par
+\begingroup\makeatletter
+\renewcommand*\l@section[2]{\noindent\makebox[\linewidth][l]{#1\enspace\leaders\hbox to 6pt{\hss.\hss}\hfill\enspace #2}\par}
+\setlength{\parskip}{3.6pt}\@starttoc{toc}\makeatother\endgroup
+\medskip\hrule\medskip
+\fipi. Условия изложены в сокращении. Исходные задания и файлы подготовлены для демоверсии ЕГЭ 2027 по информатике. © 2027 Рособрнадзор.\par
+Запустим программы из папок заданий в Python 3.9 или новее. Для № 6 понадобится окно Черепахи. В Calc формулы приведены для русского интерфейса. Английские названия команд указаны рядом.\par}
+\subfile{01/solution}
+\subfile{02/solution}
+\subfile{03/solution}
+\subfile{04/solution}
+\subfile{05/solution}
+\subfile{06/solution}
+\subfile{07/solution}
+\subfile{08/solution}
+\subfile{09/solution}
+\subfile{10/solution}
+\subfile{11/solution}
+\subfile{12/solution}
+\subfile{13/solution}
+\subfile{14/solution}
+\subfile{15/solution}
+\subfile{16/solution}
+\subfile{17/solution}
+\subfile{18/solution}
+\subfile{19/solution}
+\subfile{20/solution}
+\subfile{21/solution}
+\subfile{22/solution}
+\subfile{23/solution}
+\subfile{24/solution}
+\subfile{25/solution}
+\subfile{26/solution}
+\subfile{27/solution}
+\end{document}

@@ -1,43 +1,38 @@
-import turtle as t
+from turtle import *
 
+setup(800, 720)
+tracer(0)
 k = 8
-t.setup(780, 740)
-t.setworldcoordinates(-6*k, -6*k, 90*k, 85*k)
-t.tracer(0)
-t.left(90)
-t.pensize(2)
+penup()
+goto(-320, -300)  # Здесь будет начало координат.
+left(90)
+pendown()
 
+for i in range(6):
+    forward(24 * k)
+    right(90)
+    forward(30 * k)
+    right(90)
 
-def rectangle(a, b):
-    # Запомним координаты вершин в единицах задачи.
-    xs, ys = [], []
-    for i in range(6):
-        for length in (a, b):
-            t.forward(length * k)
-            t.right(90)
-            xs.append(round(t.xcor() / k))
-            ys.append(round(t.ycor() / k))
-    return min(xs), max(xs), min(ys), max(ys)
+penup()
+forward(2 * k)
+right(90)
+forward(10 * k)
+left(90)
+pendown()
 
+for i in range(6):
+    forward(75 * k)
+    right(90)
+    forward(71 * k)
+    right(90)
 
-x1, x2, y1, y2 = rectangle(24, 30)
-t.penup()
-t.forward(2 * k)
-t.right(90)
-t.forward(10 * k)
-t.left(90)
-t.pendown()
-u1, u2, v1, v2 = rectangle(75, 71)
-
-t.penup()
-total = 0
-for x in range(x1, x2 + 1):
-    for y in range(y1, y2 + 1):
-        if u1 <= x <= u2 and v1 <= y <= v2:
-            t.goto(x * k, y * k)
-            t.dot(4, "navy")
-            total += 1
-print(total)
-t.hideturtle()
-t.update()
-t.done()
+# Покроем сеткой первый прямоугольник и его окрестность.
+penup()
+for x in range(-1, 33):
+    for y in range(-1, 27):
+        goto(-320 + x * k, -300 + y * k)
+        dot(3, "navy")
+hideturtle()
+update()
+done()

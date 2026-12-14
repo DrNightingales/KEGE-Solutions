@@ -1,0 +1,34 @@
+\documentclass[../book.tex]{subfiles}
+\begin{document}
+\begin{problem}{04}{Префиксный код}
+Передадим слово КОЛОБОК двоичным кодом для букв Б, К, Л, О, Н. Известны коды Б~00, Н~010 и Л~111. Подберём коды К и О так, чтобы для передачи понадобилось как можно меньше битов. Выполним условие Фано, по которому ни одно кодовое слово не может быть началом другого. Сколько битов потребуется?
+
+\problemsection{Найдём свободные ветви}
+Построим дерево. На каждом шаге допишем слева направо 0 или 1. Как только дошли до занятого кода, дальше по этой ветви не пойдём.
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.3cm,level 1/.style={sibling distance=7.6cm},level 2/.style={sibling distance=3.8cm},level 3/.style={sibling distance=1.9cm},every node/.style={font=\small},free/.style={draw,rounded corners=2pt,inner sep=4pt}]
+\node{Начало}
+ child{node{0}
+  child{node{00 Б}}
+  child{node{01} child{node{010 Н}} child{node[free]{011}}}}
+ child{node{1}
+  child{node[free]{10}}
+  child{node{11} child{node[free]{110}} child{node{111 Л}}}};
+\end{tikzpicture}
+\end{center}
+
+Оба однобитных кода уже служат началами известных слов. На втором уровне свободен только 10. Для другой буквы потребуется хотя бы три бита. Подойдут 011 или 110.
+
+В слове КОЛОБОК буква О встречается трижды, К дважды. Отдадим короткий код 10 букве О. Если отдадим его букве К, то сэкономим по биту только два раза вместо трёх. Для К возьмём 011.
+
+\begin{center}
+\begin{tabular}{ccccccc}
+К&О&Л&О&Б&О&К\\\midrule
+011&10&111&10&00&10&011
+\end{tabular}
+\end{center}
+Всего получим $2\cdot3+3\cdot2+3+2=17$ битов.
+\ans{17}
+\end{problem}
+\end{document}
