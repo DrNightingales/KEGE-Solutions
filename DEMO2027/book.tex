@@ -94,8 +94,8 @@
 \lstset{
 	basicstyle=\ttfamilycyr\small,
 	columns=fullflexible,
-	% В скопированном коде Python нужен обычный дефис (U+002D).
-	literate={-}{{\char45}}1,
+	% Сохраним начертание дефиса и звёздочки из моноширинного шрифта.
+	literate={-}{{\char45}}1{*}{{\char42}}1,
 	aboveskip=9pt,
 	belowskip=9pt,
 	language=Python,
@@ -147,6 +147,9 @@
 
 % TABLE FOR I/O EXAMPLES
 % column type: monospace, ragged-right, wraps, allows \\ inside
+\newcommand{\gridrules}{\setlength{\arrayrulewidth}{1pt}}
+\newcolumntype{H}{>{\columncolor{gray!10}\bfseries\boldmath}c}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
 \newcommand{\gridheader}{%
     \rowcolor{gray!10}[\dimexpr\tabcolsep-.35pt\relax][\dimexpr\tabcolsep-.35pt\relax]}
 \newcolumntype{L}{>{\ttfamilycyr\raggedright\arraybackslash}X}
@@ -156,7 +159,7 @@
 {%
 	\problemsection{Примеры}
 	% appearance tweaks
-	\setlength{\arrayrulewidth}{0.85pt}  % line thickness
+	\gridrules  % line thickness
 	\setlength{\tabcolsep}{4pt}         % column padding
 	\renewcommand{\arraystretch}{1.25}  % row height
 	\begin{tabularx}{#1}{|L|L|}         % full frame + middle bar
@@ -174,7 +177,7 @@
 
 % Та же сетка для таблиц в условиях и решениях.
 \NewDocumentEnvironment{gridtable}{m +b}{%
-    \setlength{\arrayrulewidth}{0.85pt}%
+    \gridrules%
     \setlength{\tabcolsep}{6pt}%
     \renewcommand{\arraystretch}{1.2}%
     \begin{tabular}{#1}
@@ -186,6 +189,9 @@
 \newcommand{\code}[2][]{%
     \par\Needspace{4\baselineskip}%
     \lstinputlisting[#1]{\folder/#2}}
+% Вырезки читаем из того же файла, что и полный листинг.
+\newcommand{\piece}[3]{\code[firstline=#2,lastline=#3,firstnumber=#2]{#1}}
+\newcommand{\program}[1]{\par\Needspace{7\baselineskip}\problemsection{Соберём программу}\code{#1}}
 \DefineVerbatimEnvironment{lines}{Verbatim}{fontsize=\small,breaklines=true}
 \newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent\textbf{Ответ}\quad\textbf{#1}\par}
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
