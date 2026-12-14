@@ -15,55 +15,188 @@
 % You should have received a copy of the GNU General Public License along
 % with this program; if not, write to the Free Software Foundation, Inc.,
 % 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
-% Адаптация CS_theory_and_practice для демоверсии 2027, 15.12.2026.
-% Изменены колонтитулы и окружение problem. Код читаем из файлов.
-\documentclass[14pt,a4paper]{extarticle}
-\usepackage[margin=17mm,top=21mm,bottom=19mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{fontspec,polyglossia}
+
+% Адаптация CS_theory_and_practice для демоверсии ЕГЭ 2027, 15.12.2026.
+% Добавлены оглавление, сборка по заданиям и чтение листингов из .py.
+
+% PREAMBLE OPTIMIZED FOR XeLaTeX, ENGLISH/RUSSIAN & B/W PRINTING
+\documentclass[14pt, a4paper]{extarticle}   % 14pt font and A4 paper
+
+% ESSENTIAL PACKAGES
+\usepackage{geometry}        % page layout control
+\geometry{margin=1.5cm,footskip=9mm}      % balanced margins for A4
+\setlength{\parindent}{0pt}  % align paragraphs with their headings
+\emergencystretch=3em        % give long paragraphs a little extra flexibility
+
+\usepackage{fontspec}        % custom font support
+\usepackage{polyglossia}     % advanced multilingual handling
+\usepackage{listings}        % code formatting (Python, etc.)
+\usepackage{accsupp}         % PDF ActualText support for copied listings
+\usepackage[table]{xcolor}   % grayscale & coloring for tables
+\usepackage{array}           % extended array/tabular support
+\usepackage{tabularx}        % tabulars with X‐columns
+\usepackage{amsmath,amssymb,tikz,graphicx,fvextra,needspace}
+\usepackage{xparse}          % NewDocumentEnvironment, etc.
+\usepackage{makecell}        % top‐aligned multi‐line cells
+
+% LANGUAGE CONFIGURATION
 \setdefaultlanguage{russian}
 \setotherlanguage{english}
+\newfontfamily\cyrillicfont{IBM Plex Sans}
+
+% FONT SETTINGS
 \setmainfont{IBM Plex Sans}
 \setsansfont{IBM Plex Sans}
-\newfontfamily\cyrillicfont{IBM Plex Sans}
-\setmonofont[HyphenChar=None]{IBM Plex Mono}
 \newfontfamily\cyrillicfonttt[HyphenChar=None]{IBM Plex Mono}
-\usepackage[table]{xcolor}
-\usepackage{amsmath,amssymb,booktabs,tabularx,tikz,graphicx,fvextra,fancyhdr,needspace}
-\usepackage[hidelinks,pdftitle={Информатика. Демоверсия ЕГЭ 2027. Разбор заданий}]{hyperref}
+\setmonofont[HyphenChar=None]{IBM Plex Mono}
+\newfontfamily\ttfamilycyr[HyphenChar=None]{IBM Plex Mono}
+
+% Keep inline typewriter tokens intact, but allow a line break before them.
+\let\originaltexttt\texttt
+\renewcommand{\texttt}[1]{%
+	\allowbreak\hspace{0pt}\mbox{\originaltexttt{#1}}%
+}
+
+% Keep visible decorative labels out of copied text.
+\newcommand{\noncopytext}[1]{%
+	\BeginAccSupp{method=escape,ActualText={}}%
+	#1%
+	\EndAccSupp{}%
+}
+\newcommand{\noncopynumber}[1]{\noncopytext{#1}}
+
+% Keep page numbers visible, but omit them from copied text.
+\makeatletter
+\def\ps@plain{%
+	\let\@mkboth\@gobbletwo
+	\let\@oddhead\@empty
+	\let\@evenhead\@empty
+	\def\@oddfoot{\reset@font\small
+        \ifSubfilesClassLoaded{}{\rlap{\hyperlink{contents}{К списку заданий}}}%
+        \hfil\noncopytext{\thepage}\hfil}%
+	\let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{plain}
+
+% В XeLaTeX добавим кириллицу в таблицу символов listings.
+% Иначе firstline пропускает латиницу, но печатает русские буквы из пропущенных строк.
+\makeatletter
+\begingroup\catcode0=12
+\g@addto@macro\lst@DefEC{%
+    \lst@CCECUse\lst@ProcessLetter
+    АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ%
+    абвгдеёжзийклмнопрстуфхцчшщъыьэюя^^00}
+\endgroup
+\makeatother
+
+% CODE LISTINGS CONFIGURATION (B/W optimized)
+\lstset{
+	basicstyle=\ttfamilycyr\small,
+	columns=fullflexible,
+	% В скопированном коде Python нужен обычный дефис (U+002D).
+	literate={-}{{\char45}}1,
+	aboveskip=9pt,
+	belowskip=9pt,
+	language=Python,
+	inputencoding=utf8,
+	extendedchars=true,
+	frame=single,
+	breaklines=true,
+	keepspaces=true,
+	tabsize=4,
+	showstringspaces=false,
+	backgroundcolor=\color{white!100},
+	keywordstyle=\bfseries,
+	commentstyle=\itshape,
+	numbers=left,
+	numberstyle=\small\noncopynumber,
+	stepnumber=1,
+	numbersep=5pt
+}
+
+% HYPERREF SETUP (B/W compatible)
+\usepackage[colorlinks=false, pdfborder={0 0 0}]{hyperref}
+
 \usepackage{subfiles}
-\setlength\parindent{0pt}
-\setlength\parskip{4pt}
-\emergencystretch=2em
+\hypersetup{pdftitle={Информатика. Демоверсия ЕГЭ 2027. Разбор заданий}}
 \raggedbottom
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\setlength{\topsep}{4pt}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small Информатика\quad / \quad ЕГЭ 2027}
-\fancyhead[R]{\small\leftmark}
-\fancyfoot[R]{\small\thepage}
-\fancyfoot[L]{\small\ifSubfilesClassLoaded{}{\hyperlink{contents}{К списку заданий}}}
-\newcommand{\problemsection}[1]{\par\Needspace{4\baselineskip}\vspace{2pt}{\large\bfseries #1\par}\nobreak}
+
+% PROBLEM ENVIRONMENT
+\newcounter{problem}
+\newcommand{\problemsection}[1]{\subsubsection*{#1}}
 \newenvironment{problem}[2]{%
- \clearpage\ifSubfilesClassLoaded{\def\folder{.}}{\def\folder{#1}}%
- \markboth{Задание #1}{}\phantomsection\label{task#1}%
- \addcontentsline{toc}{section}{#1\texorpdfstring{\quad}{ }#2}%
- {\LARGE\bfseries #1\quad #2\par}
- \problemsection{Условие}}{}
+    \clearpage
+    \ifSubfilesClassLoaded{\def\folder{.}}{\def\folder{#1}}%
+    \setcounter{problem}{\numexpr#1-1\relax}%
+    \refstepcounter{problem}%
+    \subsection*{Задача \arabic{problem}. #2}%
+    \addcontentsline{toc}{section}{#1\texorpdfstring{\quad}{ }#2}%
+    \problemsection{Условие}
+}{}
+
+\newcommand{\inputdata}[1]{
+	\problemsection{Входные данные}
+	#1
+}
+
+\newcommand{\outputdata}[1]{
+	\problemsection{Выходные данные}
+	#1
+}
+
+% TABLE FOR I/O EXAMPLES
+% column type: monospace, ragged-right, wraps, allows \\ inside
+\newcommand{\gridheader}{%
+    \rowcolor{gray!10}[\dimexpr\tabcolsep-.35pt\relax][\dimexpr\tabcolsep-.35pt\relax]}
+\newcolumntype{L}{>{\ttfamilycyr\raggedright\arraybackslash}X}
+
+% user‐facing environment + row command
+\NewDocumentEnvironment{IOTable}{ O{\textwidth} +b }
+{%
+	\problemsection{Примеры}
+	% appearance tweaks
+	\setlength{\arrayrulewidth}{0.85pt}  % line thickness
+	\setlength{\tabcolsep}{4pt}         % column padding
+	\renewcommand{\arraystretch}{1.25}  % row height
+	\begin{tabularx}{#1}{|L|L|}         % full frame + middle bar
+		\hline
+		\gridheader
+	\normalfont\bfseries\noncopytext{Входные данные} &
+	\normalfont\bfseries\noncopytext{Выходные данные}\\\hline
+		#2                                 % body supplied by user via \IOrow
+	\end{tabularx}
+}
+{} % nothing at \end{IOTable}
+
+\NewDocumentCommand{\IOrow}{m m}
+{\makecell[tl]{#1} & \makecell[tl]{#2}\\\hline}
+
+% Та же сетка для таблиц в условиях и решениях.
+\NewDocumentEnvironment{gridtable}{m +b}{%
+    \setlength{\arrayrulewidth}{0.85pt}%
+    \setlength{\tabcolsep}{6pt}%
+    \renewcommand{\arraystretch}{1.2}%
+    \begin{tabular}{#1}
+        \hline
+        \gridheader
+        #2
+    \end{tabular}%
+}{}
+\newcommand{\code}[2][]{%
+    \par\Needspace{4\baselineskip}%
+    \lstinputlisting[#1]{\folder/#2}}
+\DefineVerbatimEnvironment{lines}{Verbatim}{fontsize=\small,breaklines=true}
 \newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent\textbf{Ответ}\quad\textbf{#1}\par}
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\codesize}{\fontsize{11.2}{13.1}\selectfont}
-\newcommand{\code}[2][]{\par\Needspace{4\baselineskip}%
- \VerbatimInput[fontsize=\codesize,frame=lines,framesep=4pt,rulecolor=\color{black!45},breaklines=true,#1]{\folder/#2}}
-\DefineVerbatimEnvironment{lines}{Verbatim}{fontsize=\codesize,breaklines=true}
 \newcommand{\shot}[2][1]{\par\smallskip{\centering\includegraphics[width=#1\linewidth]{\folder/#2.png}\par}\smallskip}
 \newcommand{\calc}{\shot{calc}}
 \newcommand{\game}{В двух кучах 17 и $S$ камней, $1\le S\le115$. Петя ходит первым, затем игроки ходят по очереди. За ход добавим 4 камня в одну кучу или удвоим одну кучу. Выигрывает тот, кто первым получит в сумме хотя бы 133 камня.}
 \newcommand{\fipi}{\href{https://fipi.ru/ege/demoversii-specifikacii-kodifikatory\#!/tab/151883967-5}{\underline{Скачать демоверсию на сайте ФИПИ}}}
 \begin{document}
 \thispagestyle{empty}\hypertarget{contents}{}
-{\fontsize{31}{35}\selectfont\bfseries Информатика\hfill ЕГЭ 2027\par}
-{\Large Демонстрационный вариант\enspace / \enspace Разбор заданий\par}
+{\centering\LARGE Информатика. ЕГЭ 2027\par}
+{\centering\large Разбор демонстрационного варианта\par}
 \vspace{2mm}\hrule\medskip
 {\small
 Нажмём на название, чтобы открыть задание. К списку вернёмся по ссылке внизу страницы. Для № 14 и 25 разберём все примеры демоверсии.\par

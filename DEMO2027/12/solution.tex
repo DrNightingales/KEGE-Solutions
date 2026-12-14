@@ -5,13 +5,12 @@
 
 По текущему состоянию и символу выберем команду. Сначала запишем указанный символ, затем сдвинемся влево (L), вправо (R) или остановимся (S). Последний элемент команды задаёт следующее состояние.
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{c|ccc}
- & $\lambda$ & 0 & 1\\\hline
-$q_0$ & $\lambda,\mathrm L,q_1$ &&\\
-$q_1$ & $1,\mathrm L,q_2$ & $0,\mathrm L,q_1$ & $1,\mathrm L,q_1$\\
-$q_2$ & $\lambda,\mathrm S,q_2$ &&
-\end{tabular}
+\begin{gridtable}{|c|c|c|c|}
+ & $\lambda$ & \textbf{0} & \textbf{1}\\\hline
+$q_0$ & $\lambda,\mathrm L,q_1$ &&\\\hline
+$q_1$ & $1,\mathrm L,q_2$ & $0,\mathrm L,q_1$ & $1,\mathrm L,q_1$\\\hline
+$q_2$ & $\lambda,\mathrm S,q_2$ &&\\\hline
+\end{gridtable}
 \end{center}
 Какое число в десятичной системе останется на ленте?
 

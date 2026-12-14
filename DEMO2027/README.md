@@ -23,7 +23,7 @@ python3 solve.py
 
 ## Сборка
 
-Для сборки понадобятся XeLaTeX, пакеты TeX Live для русского языка, TikZ, subfiles, fvextra и шрифты IBM Plex Sans и IBM Plex Mono. В папке `DEMO2027` выполним
+Для сборки понадобятся XeLaTeX, пакеты TeX Live для русского языка, TikZ, subfiles, listings, accsupp, makecell, fvextra и шрифты IBM Plex Sans и IBM Plex Mono. В папке `DEMO2027` выполним
 
 ```sh
 make
@@ -31,4 +31,4 @@ make
 
 Makefile дважды запускает `xelatex -interaction=nonstopmode -halt-on-error book.tex`, чтобы обновить оглавление и переходы. Для принудительной сборки используем `make -B`. Для отдельного задания, например № 18, выполним `make 18/solution.pdf`. Команда `make clean` удаляет только вспомогательные файлы TeX и сохраняет PDF.
 
-Основой оформления послужил [шаблон CS_theory_and_practice](https://raw.githubusercontent.com/DrNightingales/TexTemplates/refs/heads/main/CS_theory_and_practice/CS_theory_and_practice.tex) Петра Соловьёва. В адаптации изменены оглавление, окружение задания и колонтитулы. Код загружается из файлов Python. [Лицензия шаблона GNU GPL версии 2 или более поздней](LICENSE-template.txt). Условия и исходные данные демоверсии © 2027 Рособрнадзор.
+Основой оформления послужил [шаблон CS_theory_and_practice](https://raw.githubusercontent.com/DrNightingales/TexTemplates/refs/heads/main/CS_theory_and_practice/CS_theory_and_practice.tex) Петра Соловьёва. Сохранили оформление заголовков, листингов и таблиц примеров. Добавили сетку в таблицы условий и решений, переходы по оглавлению и сборку отдельных заданий. Код загружается из файлов Python. [Лицензия шаблона GNU GPL версии 2 или более поздней](LICENSE-template.txt). Условия и исходные данные демоверсии © 2027 Рособрнадзор.

@@ -23,10 +23,10 @@
 В слове КОЛОБОК буква О встречается трижды, К дважды. Отдадим короткий код 10 букве О. Если отдадим его букве К, то сэкономим по биту только два раза вместо трёх. Для К возьмём 011.
 
 \begin{center}
-\begin{tabular}{ccccccc}
-К&О&Л&О&Б&О&К\\\midrule
-011&10&111&10&00&10&011
-\end{tabular}
+\begin{gridtable}{|c|c|c|c|c|c|c|}
+\textbf{К} & \textbf{О} & \textbf{Л} & \textbf{О} & \textbf{Б} & \textbf{О} & \textbf{К}\\\hline
+011&10&111&10&00&10&011\\\hline
+\end{gridtable}
 \end{center}
 Всего получим $2\cdot3+3\cdot2+3+2=17$ битов.
 \ans{17}
