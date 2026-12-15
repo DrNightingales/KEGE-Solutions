@@ -1,12 +1,6 @@
-from itertools import product
+from fnmatch import fnmatch
 
-digits = "0123456789"
-# В маске восемь обязательных цифр. При 11 цифрах
-# подошло бы по размеру только 10**10, но оно начинается с 1.
-for length in range(3):
-    for a, b in product(digits, repeat=2):
-        for tail in product(digits, repeat=length):
-            s = "3" + a + "12" + b + "14" + "".join(tail) + "5"
-            n = int(s)
-            if n % 1917 == 0:
-                print(n, n // 1917)
+# Шаг 1917 оставляет только кратные делителю.
+for n in range(1917, 10**10 + 1, 1917):
+    if fnmatch(str(n), "3?12?14*5"):
+        print(n, n // 1917)
